@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "748217175452",
+    "firebase_url": "https://projectwork-5d9ad-default-rtdb.firebaseio.com",
+    "project_id": "projectwork-5d9ad",
+    "storage_bucket": "projectwork-5d9ad.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:748217175452:android:2600406ea1eb86187d8c59",
+        "android_client_info": {
+          "package_name": "com.example.projectwork"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAibxgSBTwL09RMUcMrpdJlUCfwYPJE3fI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
