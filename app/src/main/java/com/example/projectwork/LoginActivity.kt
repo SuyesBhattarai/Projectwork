@@ -46,6 +46,7 @@ import com.example.projectwork.ui.theme.Black
 import com.example.projectwork.ui.theme.ProjectworkTheme
 import com.example.projectwork.ui.theme.White
 import com.example.projectwork.viewmodel.UserViewModel
+import androidx.compose.ui.platform.testTag
 
 class LoginActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -97,6 +98,7 @@ fun LoginBody() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 15.dp)
+                    .testTag("email")
             )
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -108,7 +110,8 @@ fun LoginBody() {
                 placeholder = { Text("********") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 15.dp),
+                    .padding(horizontal = 15.dp)
+                    .testTag("password"),
                 visualTransformation =
                     if (visibility) VisualTransformation.None
                     else PasswordVisualTransformation(),
@@ -133,7 +136,8 @@ fun LoginBody() {
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(15.dp),
+                    .padding(15.dp)
+                    .testTag("button"),
                 onClick = {
                     if (email.isBlank() || password.isBlank()) {
                         Toast.makeText(
@@ -168,6 +172,7 @@ fun LoginBody() {
                 "Don't have an account? Signup",
                 modifier = Modifier
                     .padding(15.dp)
+                    .testTag("register")
                     .clickable {
                         context.startActivity(
                             Intent(context, RegistrationActivity::class.java)

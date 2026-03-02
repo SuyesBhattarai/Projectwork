@@ -1,6 +1,7 @@
 package com.example.projectwork
 
 import android.app.Activity
+import android.content.Intent // Essential for navigation
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -17,13 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -45,10 +43,9 @@ import androidx.compose.ui.unit.sp
 import com.example.projectwork.Repository.UserRepoImpl
 import com.example.projectwork.model.UserModel
 import com.example.projectwork.ui.theme.Black
-import com.example.projectwork.ui.theme.ProjectworkTheme
 import com.example.projectwork.ui.theme.White
 import com.example.projectwork.viewmodel.UserViewModel
-
+import androidx.compose.ui.platform.testTag
 
 class RegistrationActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,7 +59,6 @@ class RegistrationActivity : ComponentActivity() {
 
 @Composable
 fun RegisterBody() {
-
     var fullName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
@@ -70,9 +66,7 @@ fun RegisterBody() {
     var visibility by remember { mutableStateOf(false) }
     var agree by remember { mutableStateOf(false) }
 
-
     val userViewModel = remember { UserViewModel(UserRepoImpl()) }
-
     val context = LocalContext.current
     val activity = context as Activity
 
@@ -83,7 +77,6 @@ fun RegisterBody() {
                 .padding(padding)
                 .background(White)
         ) {
-
             Spacer(modifier = Modifier.height(40.dp))
 
             Text(
@@ -99,19 +92,18 @@ fun RegisterBody() {
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
             OutlinedTextField(
                 value = fullName,
                 onValueChange = { fullName = it },
                 placeholder = { Text("Full Name") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 15.dp),
+                    .padding(horizontal = 15.dp)
+                    .testTag("fullname"),
                 shape = RoundedCornerShape(12.dp)
             )
 
             Spacer(modifier = Modifier.height(12.dp))
-
 
             OutlinedTextField(
                 value = email,
@@ -119,12 +111,12 @@ fun RegisterBody() {
                 placeholder = { Text("Email") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 15.dp),
+                    .padding(horizontal = 15.dp)
+                    .testTag("email"),
                 shape = RoundedCornerShape(12.dp)
             )
 
             Spacer(modifier = Modifier.height(12.dp))
-
 
             OutlinedTextField(
                 value = phone,
@@ -132,28 +124,23 @@ fun RegisterBody() {
                 placeholder = { Text("phone number") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 15.dp),
+                    .padding(horizontal = 15.dp)
+                    .testTag("phone"),
                 shape = RoundedCornerShape(12.dp)
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
-
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
                 placeholder = { Text("******") },
-                visualTransformation =
-                    if (visibility) VisualTransformation.None
-                    else PasswordVisualTransformation(),
+                visualTransformation = if (visibility) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
                     IconButton(onClick = { visibility = !visibility }) {
                         Icon(
                             painter = painterResource(
-                                if (visibility)
-                                    R.drawable.baseline_visibility_24
-                                else
-                                    R.drawable.baseline_visibility_off_24
+                                if (visibility) R.drawable.baseline_visibility_24 else R.drawable.baseline_visibility_off_24
                             ),
                             contentDescription = null
                         )
@@ -161,50 +148,41 @@ fun RegisterBody() {
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 15.dp),
+                    .padding(horizontal = 15.dp)
+                    .testTag("password"),
                 shape = RoundedCornerShape(12.dp)
             )
 
             Spacer(modifier = Modifier.height(15.dp))
 
-
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 10.dp)
             ) {
-                Checkbox(
-                    checked = agree,
-                    onCheckedChange = { agree = it }
+                Checkbox(checked = agree, onCheckedChange = { agree = it },
+                modifier = Modifier .testTag("agree")
                 )
                 Text("I agree to Terms & Conditions")
             }
 
             Spacer(modifier = Modifier.height(20.dp))
 
-
             Button(
                 enabled = agree,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
-                    .padding(horizontal = 15.dp),
+                    .padding(horizontal = 15.dp)
+                    .testTag("button"),
                 shape = RoundedCornerShape(12.dp),
                 onClick = {
-
-                    if (fullName.isBlank() || email.isBlank()
-                        || phone.isBlank() || password.isBlank()
-                    ) {
-                        Toast.makeText(
-                            context,
-                            "All fields are required",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                    if (fullName.isBlank() || email.isBlank() || phone.isBlank() || password.isBlank()) {
+                        Toast.makeText(context, "All fields are required", Toast.LENGTH_SHORT).show()
                         return@Button
                     }
 
                     userViewModel.register(email, password) { success, message, userId ->
                         if (success) {
-
                             val model = UserModel(
                                 id = userId,
                                 fullName = fullName,
@@ -212,15 +190,20 @@ fun RegisterBody() {
                                 phone = phone
                             )
 
-                            userViewModel.addUserToDatabase(userId, model) { success, message ->
-                                if (success) {
-                                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            userViewModel.addUserToDatabase(userId, model) { dbSuccess, dbMessage ->
+                                if (dbSuccess) {
+                                    Toast.makeText(context, "Account Created Successfully!", Toast.LENGTH_SHORT).show()
+
+                                    // IMPLEMENTATION: Navigate to LoginActivity
+                                    val intent = Intent(context, LoginActivity::class.java)
+                                    context.startActivity(intent)
+
+                                    // Finish Registration so user can't go back
                                     activity.finish()
                                 } else {
-                                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, dbMessage, Toast.LENGTH_SHORT).show()
                                 }
                             }
-
                         } else {
                             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                         }
